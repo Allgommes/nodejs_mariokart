@@ -120,6 +120,38 @@ async function calcularPontuacao(blocoPista, jogadorA, jogadorB) {
                 console.log(`   🤝 Empate na Reta! Ninguém ganha pontos.\n`);
             }
             break;
+        
+        case "CURVA":
+            pontuacaoA = dadoJogadorA + jogadorA.manobrabilidade;
+            pontuacaoB = dadoJogadorB + jogadorB.manobrabilidade;
+            console.log(`   ${jogadorA.nome} rolou ${dadoJogadorA} + Manobrabilidade(${jogadorA.manobrabilidade}) = ${pontuacaoA}`);
+            console.log(`   ${jogadorB.nome} rolou ${dadoJogadorB} + Manobrabilidade(${jogadorB.manobrabilidade}) = ${pontuacaoB}`);
+            if (pontuacaoA > pontuacaoB) {
+                jogadorA.pontos += 1;
+                console.log(`   🏆 ${jogadorA.nome} vence a Curva e ganha 1 ponto!\n`);
+            } else if (pontuacaoB > pontuacaoA) {
+                jogadorB.pontos += 1;
+                console.log(`   🏆 ${jogadorB.nome} vence a Curva e ganha 1 ponto!\n`);
+            } else {
+                console.log(`   🤝 Empate na Curva! Ninguém ganha pontos.\n`);
+            }
+            break;
+        
+        case "CONFRONTO":
+            pontuacaoA = dadoJogadorA + jogadorA.poder;
+            pontuacaoB = dadoJogadorB + jogadorB.poder;
+            console.log(`   ${jogadorA.nome} rolou ${dadoJogadorA} + Poder(${jogadorA.poder}) = ${pontuacaoA}`);
+            console.log(`   ${jogadorB.nome} rolou ${dadoJogadorB} + Poder(${jogadorB.poder}) = ${pontuacaoB}`);
+            if (pontuacaoA > pontuacaoB) {
+                jogadorB.pontos = Math.max(0, jogadorB.pontos - 1);
+                console.log(`   🥊 ${jogadorA.nome} vence o Confronto! ${jogadorB.nome} perde 1 ponto.\n`);
+            } else if (pontuacaoB > pontuacaoA) {
+                jogadorA.pontos = Math.max(0, jogadorA.pontos - 1);
+                console.log(`   🥊 ${jogadorB.nome} vence o Confronto! ${jogadorA.nome} perde 1 ponto.\n`);
+            } else {
+                console.log(`   🤝 Empate no Confronto! Ninguém perde pontos.\n`);
+            }
+            break;
     }
 }
 
