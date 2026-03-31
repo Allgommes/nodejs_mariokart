@@ -44,9 +44,9 @@ const jogador4 = {
 };
 
 const jogador5 = {
-    nome: "yoshi",
+    nome: "Yoshi",
     velocidade: 2,
-    manobralidade: 4,
+    manobrabilidade: 4,
     poder: 3,
     pontos: 0,
 };
@@ -93,9 +93,39 @@ async function inicioCorrida(character1, character2, character3, character4, cha
     }
 }
 
+async function sortearJogadores() {
+    const jogadores = [jogador1, jogador2, jogador3, jogador4, jogador5, jogador6];
+    const indice1 = Math.floor(Math.random() * jogadores.length);
+    let indice2;
+}
+
+async function calcularPontuacao(blocoPista, jogadorA, jogadorB) {
+    const dadoJogadorA = await rolarDado();
+    const dadoJogadorB = await rolarDado();
+    let pontuacaoA;
+    let pontuacaoB;
+    switch (blocoPista) {
+        case "RETA":
+            pontuacaoA = dadoJogadorA + jogadorA.velocidade;
+            pontuacaoB = dadoJogadorB + jogadorB.velocidade;
+            console.log(`   ${jogadorA.nome} rolou ${dadoJogadorA} + Velocidade(${jogadorA.velocidade}) = ${pontuacaoA}`);
+            console.log(`   ${jogadorB.nome} rolou ${dadoJogadorB} + Velocidade(${jogadorB.velocidade}) = ${pontuacaoB}`);
+            if (pontuacaoA > pontuacaoB) {
+                jogadorA.pontos += 1;
+                console.log(`   🏆 ${jogadorA.nome} vence a Reta e ganha 1 ponto!\n`);
+            } else if (pontuacaoB > pontuacaoA) {
+                jogadorB.pontos += 1;
+                console.log(`   🏆 ${jogadorB.nome} vence a Reta e ganha 1 ponto!\n`);
+            } else {
+                console.log(`   🤝 Empate na Reta! Ninguém ganha pontos.\n`);
+            }
+            break;
+    }
+}
+
+
+
 (async function main() {
-    console.log(`\n 🚘 Inicio da Corrida Mario Kart enter ${jogador1.nome} e ${jogador2.nome} correndo...!\n`);
+    console.log(`\n 🚘 Inicio da Corrida Mario Kart entre ${jogador1.nome} e ${jogador2.nome} correndo...!\n`);
     await inicioCorrida(jogador1, jogador2, jogador3, jogador4, jogador5, jogador6);
 })();
-
-
