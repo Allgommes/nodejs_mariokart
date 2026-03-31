@@ -198,6 +198,15 @@ async function declararVencedor(jogadorA, jogadorB) {
 
 
 (async function main() {
-    console.log(`\n 🚘 Inicio da Corrida Mario Kart entre ${jogador1.nome} e ${jogador2.nome} correndo...!\n`);
-    await inicioCorrida(jogador1, jogador2, jogador3, jogador4, jogador5, jogador6);
+    console.log("\n=============================================");
+    console.log("       🏎️  MARIO KART RACING SIMULATOR  🏎️");
+    console.log("=============================================\n");
+    
+    const [jogador1_selecionado, jogador2_selecionado] = await sortearJogadores();
+    
+    console.log(`🚘 Início da Corrida entre ${jogador1_selecionado.nome} e ${jogador2_selecionado.nome}!\n`);
+    
+    await inicioCorrida(jogador1_selecionado, jogador2_selecionado);
+    
+    await declararVencedor(jogador1_selecionado, jogador2_selecionado);
 })();
