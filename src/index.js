@@ -96,9 +96,27 @@ async function inicioCorrida(jogadorA, jogadorB) {
 }
 
 async function sortearJogadores() {
+    console.log("\n🎮 Sorteando jogadores...\n");
+    
     const jogadores = [jogador1, jogador2, jogador3, jogador4, jogador5, jogador6];
+    
     const indice1 = Math.floor(Math.random() * jogadores.length);
+    const primeiroJogador = jogadores[indice1];
+    
     let indice2;
+    do {
+        indice2 = Math.floor(Math.random() * jogadores.length);
+    } while (indice2 === indice1);
+    
+    const segundoJogador = jogadores[indice2];
+    
+    console.log(`   Jogador 1: ${primeiroJogador.nome}`);
+    console.log(`   Jogador 2: ${segundoJogador.nome}\n`);
+    
+    primeiroJogador.pontos = 0;
+    segundoJogador.pontos = 0;
+    
+    return [primeiroJogador, segundoJogador];
 }
 
 async function calcularPontuacao(blocoPista, jogadorA, jogadorB) {
