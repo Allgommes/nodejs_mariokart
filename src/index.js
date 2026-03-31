@@ -157,6 +157,26 @@ async function calcularPontuacao(blocoPista, jogadorA, jogadorB) {
     }
 }
 
+async function declararVencedor(jogadorA, jogadorB) {
+    console.log("\n===========================================");
+    console.log("        🏁 RESULTADO FINAL DA CORRIDA");
+    console.log("===========================================\n");
+    
+    console.log(`   ${jogadorA.nome}: ${jogadorA.pontos} ponto(s)`);
+    console.log(`   ${jogadorB.nome}: ${jogadorB.pontos} ponto(s)\n`);
+    
+    if (jogadorA.pontos > jogadorB.pontos) {
+        console.log(`   🏆 ${jogadorA.nome} É O CAMPEÃO! 🏆\n`);
+    } else if (jogadorB.pontos > jogadorA.pontos) {
+        console.log(`   🏆 ${jogadorB.nome} É O CAMPEÃO! 🏆\n`);
+    } else {
+        console.log(`   🤝 A CORRIDA TERMINOU EMPATADA! 🤝\n`);
+    }
+    
+    console.log("===========================================\n");
+}
+
+
 
 
 (async function main() {
