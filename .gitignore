@@ -58,4 +58,6 @@ eslint.config.js
 
 #Markdown files
 *.md
-Plano-MarioKart.md
+!readme.md
+!Plano-MarioKart.md
+!GUIA-IMPLEMENTACAO.md
