@@ -84,12 +84,14 @@ async function sortearBlocoPista() {
      return result
 }
 
-async function inicioCorrida(character1, character2, character3, character4, character5, character6) {
-    for (let random = 1; random <= 5; random++) {
-        console.log(`  🚩 Rodada ${random}\n`);
+async function inicioCorrida(jogadorA, jogadorB) {
+    for (let rodada = 1; rodada <= 5; rodada++) {
+        console.log(`  🚩 Rodada ${rodada}\n`);
 
-        let blocoPista = await sortearBlocoPista()
-        console.log(` 🛤️ Bloco da Pista: ${blocoPista}\n`);
+        let blocoPista = await sortearBlocoPista();
+        console.log(`  🛤️ Bloco da Pista: ${blocoPista}\n`);
+        
+        await calcularPontuacao(blocoPista, jogadorA, jogadorB);
     }
 }
 
